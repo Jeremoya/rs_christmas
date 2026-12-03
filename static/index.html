@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🎄 Christmas Karaoke</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="snow" class="snow" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="lights" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <h1><span class="tree">🎄</span> <span class="title-shimmer">Christmas Karaoke</span></h1>
+    <div class="top-actions">
+      <span id="wheel-info" class="chip"></span>
+      <button id="undo-btn" class="ghost" title="Undo the last action">↶ Undo</button>
+      <button id="reset-btn" class="ghost danger">Reset party</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="info-panel" aria-labelledby="how-title">
+      <h2 id="how-title">How karaoke night works</h2>
+      <ol class="info-steps">
+        <li>
+          <span class="info-icon" aria-hidden="true">🎤</span>
+          <div>
+            <strong class="info-title">Pick your song</strong>
+            <p>Add your name, song and artist below. We sing in queue order — the stage always shows who's up.</p>
+          </div>
+        </li>
+        <li>
+          <span class="info-icon" aria-hidden="true">🎡</span>
+          <div>
+            <strong class="info-title">The Christmas twist</strong>
+            <p>Before every turn the wheel has a <strong id="info-chance">5%</strong> chance to spin. If it lands, you sing the classic it picks instead of your song.</p>
+          </div>
+        </li>
+        <li>
+          <span class="info-icon" aria-hidden="true">🕊️</span>
+          <div>
+            <strong class="info-title">Mercy</strong>
+            <p>Can't face the wheel's pick? Hit <em>Mercy</em> and keep your own song.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="info-foot">🎄 <span id="info-pool">15 classics</span> — no repeats until they're all used up.</p>
+    </section>
+
+    <section id="stage" class="stage"></section>
+
+    <section class="panel queue-panel">
+      <h2>Queue <span id="queue-count" class="muted"></span></h2>
+      <p id="queue-hint" class="hint">Drag rows to reorder.</p>
+      <ol id="queue" class="queue"></ol>
+      <p id="queue-empty" class="empty" hidden>Nobody in the queue yet. Add the first victim below.</p>
+    </section>
+
+    <section class="panel add-panel">
+      <h2>Add a singer</h2>
+      <form id="add-form" class="add-form" autocomplete="off">
+        <label>Name
+          <input id="f-name" name="name" required placeholder="e.g. Alex">
+        </label>
+        <label>Song
+          <input id="f-song" name="song" required placeholder="e.g. Wonderwall">
+        </label>
+        <label>Artist
+          <input id="f-artist" name="artist" required placeholder="e.g. Oasis">
+        </label>
+        <label>Notes
+          <input id="f-notes" name="notes" placeholder="key, duet, backing track…">
+        </label>
+        <button type="submit" class="primary">Add to queue</button>
+      </form>
+      <p id="form-error" class="error" hidden></p>
+    </section>
+
+    <details class="panel history">
+      <summary>History <span id="history-count" class="muted"></span></summary>
+      <ol id="history" class="queue"></ol>
+      <p id="history-empty" class="empty" hidden>Nobody has sung yet.</p>
+    </details>
+  </main>
+
+  <div id="wheel-overlay" class="overlay" hidden>
+    <div class="wheel-wrap">
+      <div id="wheel" class="wheel"></div>
+      <div class="hub" aria-hidden="true">🎄</div>
+      <div class="pointer"></div>
+    </div>
+    <p id="wheel-skip" class="skip-hint">Click anywhere to skip the spin</p>
+    <div id="wheel-result" class="wheel-result" hidden>
+      <div class="wheel-result-inner">
+        <p class="eyebrow">The wheel has spoken</p>
+        <h2 id="wheel-title"></h2>
+        <p id="wheel-artist" class="muted"></p>
+        <p id="wheel-original" class="small muted"></p>
+        <div class="wheel-actions">
+          <button id="wheel-continue" class="primary">Continue →</button>
+          <button id="wheel-mercy" class="ghost">Mercy — let them sing their own song</button>
+        </div>
+      </div>
+    </div>
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+  </div>
+
+  <div id="reset-overlay" class="overlay" hidden>
+    <div class="modal">
+      <h2>Reset the whole party?</h2>
+      <p>Deletes the queue, history and used wheel songs. Type <strong>RESET</strong> to confirm.</p>
+      <input id="reset-confirm" placeholder="RESET" autocomplete="off">
+      <div class="wheel-actions">
+        <button id="reset-cancel" class="ghost">Cancel</button>
+        <button id="reset-go" class="danger primary" disabled>Reset everything</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
